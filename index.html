@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corporate Tech Jargon Bingo</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  h1 {
+    color: #e94560;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 8px rgba(233,69,96,0.4);
+  }
+  .subtitle {
+    color: #aaa;
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    max-width: 700px;
+    width: 100%;
+  }
+  .cell {
+    position: relative;
+    background: #1b2838;
+    border: 2px solid #2a3f5f;
+    border-radius: 8px;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    color: #d4e0f7;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s;
+    user-select: none;
+    overflow: hidden;
+  }
+  .cell:hover:not(.clicked) {
+    transform: scale(1.04);
+    box-shadow: 0 0 14px rgba(233,69,96,0.3);
+    border-color: #e94560;
+  }
+  .cell.clicked {
+    background: #c0392b;
+    border-color: #e74c3c;
+    cursor: default;
+    animation: smash 0.3s ease-out;
+  }
+  .cell.clicked .jargon { opacity: 0.2; }
+  .cell .ugh {
+    display: none;
+    position: absolute;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+    letter-spacing: 3px;
+    transform: rotate(-12deg);
+  }
+  .cell.clicked .ugh { display: block; }
+  .free-space { background: #2a3f5f; }
+  .free-space .jargon { font-style: italic; color: #e94560; }
+
+  @keyframes smash {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+
+  .reset-btn {
+    margin-top: 24px;
+    padding: 10px 32px;
+    background: #e94560;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: background 0.2s;
+  }
+  .reset-btn:hover { background: #c0392b; }
+</style>
+</head>
+<body>
+
+<h1>🎯 Corporate Tech Jargon Bingo</h1>
+<p class="subtitle">Survive the meeting. Win the game.</p>
+<div class="board" id="board"></div>
+<button class="reset-btn" onclick="initBoard()">🔄 New Board</button>
+
+<script>
+const jargon = [
+  "Synergy", "Circle Back", "Low-Hanging Fruit", "Move the Needle",
+  "Deep Dive", "Bandwidth", "Leverage", "Paradigm Shift",
+  "Disruptive Innovation", "Scalable Solution", "Pivot", "Agile Methodology",
+  "Blockchain-Enabled", "AI-Powered", "Cloud-Native", "Digital Transformation",
+  "Thought Leader", "Value Proposition", "Ecosystem Play", "North Star Metric",
+  "Action Item", "Take This Offline", "Boil the Ocean", "Drill Down",
+  "Net-Net", "Run It Up the Flagpole", "Tiger Team", "Blue Sky Thinking",
+  "Wheelhouse", "Pain Point", "Best Practice", "Bleeding Edge",
+  "Full Stack", "Microservices", "DevOps Culture", "Containerized",
+  "Machine Learning Model", "Data-Driven", "Real-Time Analytics", "API-First",
+  "Single Pane of Glass", "Zero Trust", "Shift Left", "Observability",
+  "Stakeholder Alignment", "Cross-Functional", "Eat Our Own Dog Food",
+  "Ideation Session", "Growth Hacking", "Fail Fast", "MVP",
+  "Sprint Velocity", "Stand-Up", "Retro", "Backlog Grooming",
+  "Technical Debt", "Refactor", "Ship It", "10x Engineer",
+  "Rockstar Developer", "Ninja Coder", "Guru", "Evangelist",
+  "Let's Unpack That", "Peel Back the Onion", "Open the Kimono",
+  "Put a Pin in It", "Close the Loop", "Touch Base",
+  "Hard Stop", "EoD", "Per My Last Email", "Ping Me",
+  "Let's Align", "Socialize the Idea", "Optics", "Cadence",
+  "Robust Pipeline", "Future-Proof", "Seamless Integration", "Turnkey Solution",
+  "Out of Pocket", "Double-Click on That", "Table Stakes", "Swim Lane",
+  "Guardrails", "Enablement", "Right-Size", "Sunset",
+  "Greenfield Project", "Brownfield", "Solutioning", "Platformize"
+];
+
+// Generate raspberry sound via Web Audio API
+function playRaspberry() {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const duration = 0.45;
+  const sampleRate = ctx.sampleRate;
+  const length = sampleRate * duration;
+  const buffer = ctx.createBuffer(1, length, sampleRate);
+  const data = buffer.getChannelData(0);
+
+  // Simulate a raspberry/buzzing lip trill
+  let phase = 0;
+  for (let i = 0; i < length; i++) {
+    const t = i / sampleRate;
+    // Low-frequency lip flutter (around 25 Hz)
+    const flutter = Math.sin(2 * Math.PI * 25 * t);
+    // Buzzy tone with harmonics
+    const buzz = Math.sin(2 * Math.PI * 120 * t + phase)
+               + 0.5 * Math.sin(2 * Math.PI * 240 * t)
+               + 0.3 * Math.sin(2 * Math.PI * 360 * t)
+               + 0.2 * Math.sin(2 * Math.PI * 480 * t);
+    // Amplitude modulation by flutter + noise
+    const noise = (Math.random() * 2 - 1) * 0.3;
+    const envelope = Math.min(1, t * 20) * Math.max(0, 1 - t / duration);
+    data[i] = envelope * (buzz * 0.3 * (0.5 + 0.5 * flutter) + noise * 0.15);
+    phase += (Math.random() - 0.5) * 0.1;
+  }
+
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+
+  // Low-pass filter for muffled quality
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass';
+  filter.frequency.value = 800;
+
+  source.connect(filter);
+  filter.connect(ctx.destination);
+  source.start();
+  source.onended = () => ctx.close();
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function initBoard() {
+  const board = document.getElementById('board');
+  board.innerHTML = '';
+  const picked = shuffle(jargon).slice(0, 24);
+  // Insert FREE space at center (index 12)
+  picked.splice(12, 0, 'FREE SPACE');
+
+  picked.forEach((word, i) => {
+    const cell = document.createElement('div');
+    cell.className = 'cell' + (i === 12 ? ' free-space' : '');
+    cell.innerHTML = `<span class="jargon">${word}</span><span class="ugh">UGH!</span>`;
+
+    if (i !== 12) {
+      cell.addEventListener('click', () => {
+        if (!cell.classList.contains('clicked')) {
+          cell.classList.add('clicked');
+          playRaspberry();
+        }
+      });
+    } else {
+      cell.classList.add('clicked');
+      cell.querySelector('.ugh').textContent = '⭐';
+      cell.querySelector('.ugh').style.display = 'block';
+      cell.style.background = '#2a3f5f';
+      cell.style.borderColor = '#e94560';
+      cell.querySelector('.jargon').style.opacity = '0.4';
+    }
+
+    board.appendChild(cell);
+  });
+}
+
+initBoard();
+</script>
+</body>
+</html>

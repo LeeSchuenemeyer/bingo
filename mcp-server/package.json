@@ -1,0 +1,21 @@
+{
+  "name": "jargon-bingo-mcp",
+  "version": "1.0.0",
+  "description": "Corporate Tech Jargon Bingo MCP Server",
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "npx tsx src/index.ts",
+    "build": "npx tsc",
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "keywords": ["mcp", "bingo", "jargon"],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "zod": "^4.3.6"
+  }
+}
