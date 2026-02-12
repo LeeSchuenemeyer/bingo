@@ -16,7 +16,7 @@ const serviceAdapter = new OpenAIAdapter({ openai: openai as any });
 const runtime = new CopilotRuntime();
 
 const copilotHandler = copilotRuntimeNodeHttpEndpoint({
-  endpoint: "/copilotkit",
+  endpoint: "/",
   runtime,
   serviceAdapter,
 });

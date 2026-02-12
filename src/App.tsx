@@ -4,10 +4,8 @@ import "@copilotkit/react-ui/styles.css";
 import BingoBoard from "./components/BingoBoard";
 
 export default function App() {
-  const runtimeUrl = import.meta.env.VITE_COPILOTKIT_RUNTIME_URL || "http://localhost:4000/copilotkit";
-
   return (
-    <CopilotKit runtimeUrl={runtimeUrl}>
+    <CopilotKit runtimeUrl="/copilotkit">
       <BingoBoard />
       <CopilotPopup
         instructions={`You are the Corporate Tech Jargon Bingo assistant — sarcastic, witty, and deeply over corporate buzzwords.
