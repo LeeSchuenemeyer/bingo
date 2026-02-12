@@ -1,0 +1,22 @@
+{
+  "name": "bingo-copilot-server",
+  "version": "1.0.0",
+  "description": "CopilotKit runtime server for Bingo",
+  "type": "module",
+  "scripts": {
+    "dev": "npx tsx --watch index.ts",
+    "start": "npx tsx index.ts"
+  },
+  "dependencies": {
+    "@copilotkit/runtime": "^1.50.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "openai": "^4.77.0",
+    "tsx": "^4.21.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0"
+  }
+}

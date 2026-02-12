@@ -1,0 +1,135 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+.bingo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+h1 {
+  color: #e94560;
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 8px rgba(233,69,96,0.4);
+}
+
+.subtitle {
+  color: #aaa;
+  font-size: 0.95rem;
+  margin-bottom: 24px;
+  font-style: italic;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  max-width: 700px;
+  width: 100%;
+}
+
+.cell {
+  position: relative;
+  background: #1b2838;
+  border: 2px solid #2a3f5f;
+  border-radius: 8px;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  color: #d4e0f7;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.2s;
+  user-select: none;
+  overflow: hidden;
+}
+
+.cell:hover:not(.clicked) {
+  transform: scale(1.04);
+  box-shadow: 0 0 14px rgba(233,69,96,0.3);
+  border-color: #e94560;
+}
+
+.cell.clicked {
+  background: #c0392b;
+  border-color: #e74c3c;
+  cursor: default;
+  animation: smash 0.3s ease-out;
+}
+
+.cell.clicked .jargon { opacity: 0.2; }
+
+.cell .ugh {
+  display: none;
+  position: absolute;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+  letter-spacing: 3px;
+  transform: rotate(-12deg);
+}
+
+.cell.clicked .ugh { display: block; }
+
+.free-space { background: #2a3f5f; }
+.free-space .jargon { font-style: italic; color: #e94560; }
+.free-space.clicked { background: #2a3f5f; border-color: #e94560; }
+.free-space.clicked .jargon { opacity: 0.4; }
+
+@keyframes smash {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.reset-btn {
+  padding: 10px 32px;
+  background: #e94560;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.2s;
+}
+
+.reset-btn:hover { background: #c0392b; }
+
+.score {
+  color: #aaa;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.bingo-banner {
+  margin-top: 20px;
+  padding: 16px 32px;
+  background: linear-gradient(135deg, #e94560, #c0392b);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 900;
+  border-radius: 12px;
+  text-align: center;
+  letter-spacing: 2px;
+  animation: smash 0.5s ease-out;
+  box-shadow: 0 4px 20px rgba(233,69,96,0.5);
+}
